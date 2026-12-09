@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Foodie Hub{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        🦚 Foodie Hub
+    </a>
+
+    <nav>
+
+        {% if session.get('role') == 'customer' %}
+
+            <a href="{{ url_for('customer_dashboard') }}">Home</a>
+            <a href="{{ url_for('customer_restaurants') }}">Restaurants</a>
+            <a href="{{ url_for('customer_cart') }}">My Cart</a>
+            <a href="{{ url_for('customer_orders') }}">My Orders</a>
+
+        {% elif session.get('role') == 'admin' %}
+
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_restaurants') }}">Restaurants</a>
+            <a href="{{ url_for('admin_food_items') }}">Food Items</a>
+            <a href="{{ url_for('admin_orders') }}">Orders</a>
+
+        {% endif %}
+
+        {% if session.get('user_id') %}
+
+            <span class="nav-user">
+                Hi, {{ session.get('username') }}
+            </span>
+
+            <a href="{{ url_for('logout') }}" class="nav-button">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+{% endwith %}
+
+
+<main class="page-content">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<footer>
+    <p>🦚 Foodie Hub | Fresh Food, Happy Moments 💚</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

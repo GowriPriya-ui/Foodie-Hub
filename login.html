@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Foodie Hub{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-icon">🍽️</div>
+
+    <h1>Welcome Back!</h1>
+
+    <p class="subtitle">Login to your Foodie Hub account.</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="primary-btn">
+            Login →
+        </button>
+
+    </form>
+
+    <p class="auth-link">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+
+    <div class="admin-hint">
+        Administrator account is configured for the lab demonstration.
+    </div>
+
+</div>
+
+{% endblock %}
